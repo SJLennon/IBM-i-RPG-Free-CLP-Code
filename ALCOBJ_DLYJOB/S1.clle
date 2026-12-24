@@ -1,0 +1,22 @@
+             PGM
+             DCL        VAR(&RETRY_CNT) TYPE(*DEC) LEN(5 0) VALUE(0)
+             DCL        VAR(&RETRY_MAX) TYPE(*DEC) LEN(5 0) VALUE(6)
+
+ RETRY:      ALCOBJ     OBJ((*LIBL/CUSTMAST *FILE *EXCL)) WAIT(1) +
+                          CONFLICT(*RQSRLS)
+             MONMSG     MSGID(CPF1002) EXEC(DO)
+                IF      COND(&RETRY_CNT < &RETRY_MAX) THEN(DO)
+                    SNDPGMMSG  MSG('Failed to get *EXCL lock. Retrying')
+                    CHGVAR     VAR(&RETRY_CNT) VALUE(&RETRY_CNT + 1)
+                    DLYJOB     DLY(600) /* 600 is 5 minutes */
+                    GOTO       CMDLBL(RETRY)
+                ENDDO
+                ELSE       CMD(DO)
+                    SNDPGMMSG  MSGID(CPF9898) MSGF(QCPFMSG) +
+                                MSGDTA('ABNORNAL END: Failed to get *EXCL lock') +
+                                TOPGMQ(*PRV) MSGTYPE(*ESCAPE)
+                ENDDO
+             ENDDO
+             CALL       PGM(MY_PGM)
+             DLCOBJ     OBJ((*LIBL/CUSTMAST *FILE *EXCL))
+             ENDPGM
