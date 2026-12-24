@@ -1,0 +1,12 @@
+             PGM
+             ALCOBJ     OBJ((*LIBL/CUSTMAST *FILE *EXCL)) WAIT(1800) +
+                           CONFLICT(*RQSRLS)
+             MONMSG     MSGID(CPF1002) EXEC(DO)
+                SNDPGMMSG  MSGID(CPF9898) MSGF(QCPFMSG) +
+                            MSGDTA('ABNORNAL END: Failed to get *EXCL lock') +
+                            TOPGMQ(*PRV) MSGTYPE(*ESCAPE)
+             ENDDO
+             CALL       PGM(MY_PGM)
+             DLCOBJ     OBJ((*LIBL/CUSTMAST *FILE *EXCL))
+
+             ENDPGM
