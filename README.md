@@ -86,6 +86,10 @@ SQL User Defined Functions to convert legacy dates to true dates.  Written in RP
 
 A standardized way to handle locked records in an interactive program, and display information about who is holding the lock.  For programs that use native IO.
 
+## ALCOBJ_DLYJOB
+
+Getting an *EXCL lock without looping on a DLYJOB
+
 ## APIs
 
 Commands, with CLP and RPG programs, calling IBM i APis.
@@ -93,6 +97,7 @@ Commands, with CLP and RPG programs, calling IBM i APis.
 ## APIs_SQL
 
 Commands, CLLE, SQLRPGLE using SQL access to APIs.
+
 ## PGM_REFS
 
 SQL Procedure to find Program Usage recursively using DSPPGMREF

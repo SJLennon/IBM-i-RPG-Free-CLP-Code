@@ -1,7 +1,7 @@
 # ALCOBJ without DLYJOB
 There are times when you need exclusive control of an object, usually a file. A successful `ALCOBJ` command with a lock state of `*EXCL` gives you such control, but you need to handle situations where the command fails because the object is in use by another process.
 
-Developers often use the `DLYJOB` command to pause the job, then loop to retry the `ALCOBJ` command a number of time, using code somethink like this:
+Developers often use the `DLYJOB` command to pause the job, then loop to retry the `ALCOBJ` command a number of time, using code somethink like this: 
 
 ```
              PGM

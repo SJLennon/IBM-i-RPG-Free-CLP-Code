@@ -1,5 +1,5 @@
              PGM
-             DCL        VAR(&RETRY_CNT) TYPE(*DEC) LEN(5 0) VALUE(0)
+             DCL        VAR(&RETRY_CNT) TYPE(*DEC) LEN(5 0) VALUE(0) 
              DCL        VAR(&RETRY_MAX) TYPE(*DEC) LEN(5 0) VALUE(6)
 
  RETRY:      ALCOBJ     OBJ((*LIBL/CUSTMAST *FILE *EXCL)) WAIT(1) +

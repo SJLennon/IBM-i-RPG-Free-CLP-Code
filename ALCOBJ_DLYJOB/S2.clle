@@ -1,4 +1,4 @@
-             PGM
+             PGM 
              ALCOBJ     OBJ((*LIBL/CUSTMAST *FILE *EXCL)) WAIT(1800) +
                            CONFLICT(*RQSRLS)
              MONMSG     MSGID(CPF1002) EXEC(DO)
