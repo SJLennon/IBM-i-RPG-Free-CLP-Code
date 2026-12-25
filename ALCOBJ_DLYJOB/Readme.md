@@ -69,8 +69,8 @@ There are two improvements:
 ## Additional Notes
 1. The `WAIT` parameter has a maximum value of 32767, which is slightly over 9 hours (9h:6m:7s) which is suitable for an overnight shift. 
 
-    If you need to do something to a file, for example, `RGZPFM`, you could schedule it for an overnight run and it will probably have completed by the next morning. If more than 9 hours are needed you could have the jov re-submit itself.
-2. Don't forget an  `DLCOBJ` when finished with the object!
+    If you need to do something to a file, for example, `RGZPFM`, you could schedule it for an overnight run and it will probably have completed by the next morning. If more than 9 hours are needed you could have the job re-submit itself.
+2. Don't forget a `DLCOBJ` when finished with the object! Do not assume that the lock will be released when the program ends.
 
 ### S1
 The code using `DLYJOB`
